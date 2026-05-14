@@ -1,0 +1,8 @@
+interface:
+  display_name: "QStack Workflow"
+  short_description: "Engineering cybernetics workflow: design, code, debug, review, and skill management"
+  brand_color: "#2563EB"
+  default_prompt: "用QStack工作流处理这个工程任务"
+
+policy:
+  allow_implicit_invocation: true
