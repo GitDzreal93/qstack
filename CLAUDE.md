@@ -1,12 +1,33 @@
-# QStack Skill 仓库
+# QStack 开发维护
 
-本仓库包含 `qstack.skill` — 一个 Claude Code 通用工程工作流 skill。
+## 仓库结构
+```
+qstack/
+├── qstack.skill              ← Claude Code 格式（zip 包，由 make claude 生成）
+├── src/
+│   └── SKILL.md              ← ✅ 核心内容，修改这个文件
+│   └── agents/
+│       └── openai.yaml       ← Codex CLI 配置（可选）
+├── cursor/
+│   └── qstack.mdc            ← Cursor 格式
+├── install.sh                ← 安装脚本
+├── Makefile                  ← 构建命令
+└── README.md
+```
 
-## 开发维护
-- `qstack.skill` 是 zip 包，内容在 `qstack/SKILL.md` + `qstack/references/`
-- 修改后重新打包：`cd qstack && zip -r ../qstack.skill qstack/`
-- `install.sh` 是用户安装脚本
+## 修改后构建
+```bash
+make all     # 生成所有格式
+make claude  # 仅生成 qstack.skill
+make cursor  # 仅生成 cursor 格式
+```
 
-## 使用
-- 用户通过 install.sh 或 curl 安装到项目的 `.claude/skills/` 目录
-- 确保 CLAUDE.md 中有触发规则指引
+## 核心变更点（本次优化）
+- 合并 hermes-core + hermes-skl 为统一入口
+- 新增工作流路由：自动检测用户意图走对应分支
+- 新增 SKL → CLAUDE.md 升级条件
+- 简化触发规则：一个 `/qstack` 搞定所有场景
+
+## 仓库规则
+- 修改 `src/SKILL.md` 后必须 `make claude` 重新打包
+- `qstack.skill` 和 `cursor/qstack.mdc` 是从源码构建的产物，不要直接修改
